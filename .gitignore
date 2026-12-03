@@ -1,3 +1,34 @@
+# Media directories
+/images/
+/videos/
+
+# Images
+*.png
+
+# Videos
+*.mp4
+
+# Original design files
+*.psd
+*.ai
+*.blend
+*.fbx
+*.obj
+*.lxo
+
+# Generated directories
+_site/
+private-media/
+
+# Environment and credentials
+.env
+.env.*
+*.pem
+
+# Python cache
+__pycache__/
+*.pyc
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -221,27 +252,3 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-
-# Video files
-*.mp4
-*.mov
-*.avi
-*.mkv
-*.webm
-
-# Private directories
-private/
-originals/
-videos/
-source-files/
-
-# Original image files
-*.psd
-*.tiff
-*.raw
-
-# 3D source files
-*.blend
-*.fbx
-*.obj
-*.lxo
