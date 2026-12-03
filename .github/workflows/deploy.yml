@@ -44,25 +44,31 @@ jobs:
 
       - name: Build Website
         run: |
-          mkdir -p _site/images
+          mkdir -p _site/assets
           mkdir -p _site/videos
 
           rsync -a \
-            --exclude='.*' \
-            --exclude='/images/' \
-            --exclude='/videos/' \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='.gitignore' \
             website/ _site/
 
           rsync -a --exclude='.*' \
-            private-media/images/ _site/images/
+            private-media/assets/ _site/assets/
 
           rsync -a --exclude='.*' \
             private-media/videos/ _site/videos/
 
+      - name: Check Directory Structure
+        run: |
+          echo "Private repository directories:"
+          find private-media -maxdepth 3 \
+            -type d -not -path '*/.*'      
+
       - name: Validate Build
         run: |
           test -s _site/index.html
-          test -d _site/images
+          test -d _site/assets
           test -d _site/videos
           echo "Build validation successful"
 
