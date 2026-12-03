@@ -103,8 +103,15 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
+
       - name: Verify Deployment
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
+          if [ ! -f website/.github/scripts/verify_deployment.py ]; then
+            echo "::error::verify_deployment.py not found"
+            exit 1
+          fi
+
           python3 website/.github/scripts/verify_deployment.py "$PAGE_URL"
+
