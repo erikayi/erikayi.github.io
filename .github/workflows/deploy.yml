@@ -66,6 +66,23 @@ jobs:
           test -d _site/videos
           echo "Build validation successful"
 
+      - name: Verify Private Repository Access
+        env:
+          GH_TOKEN: ${{ secrets.MEDIA_REPO_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "ERROR: MEDIA_REPO_TOKEN is missing"
+            exit 1
+          fi
+
+          gh api repos/erikayi/portfolio-media \
+            --jq '.full_name'
+
+          gh api repos/erikayi/portfolio-media/contents \
+            --silent
+
+          echo "Private repository access verified."
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
