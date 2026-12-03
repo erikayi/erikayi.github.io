@@ -42,10 +42,16 @@ jobs:
           path: private-media
           persist-credentials: false
 
+      
+      - name: Check Directory Structure
+        run: |
+          test -d private-media/assets/images/kling
+          test -d private-media/assets/images/midjourney
+          echo "Media directories verified"
+
       - name: Build Website
         run: |
-          mkdir -p _site/assets
-          mkdir -p _site/videos
+          mkdir -p _site/assets/images
 
           rsync -a \
             --exclude='.git/' \
@@ -54,22 +60,17 @@ jobs:
             website/ _site/
 
           rsync -a --exclude='.*' \
-            private-media/assets/ _site/assets/
+            private-media/assets/images/ \
+            _site/assets/images/
 
-          rsync -a --exclude='.*' \
-            private-media/videos/ _site/videos/
-
-      - name: Check Directory Structure
-        run: |
-          echo "Private repository directories:"
-          find private-media -maxdepth 3 \
-            -type d -not -path '*/.*'      
+          echo "Build completed successfully"
 
       - name: Validate Build
         run: |
           test -s _site/index.html
-          test -d _site/assets
-          test -d _site/videos
+          test -d _site/assets/images/kling
+          test -d _site/assets/images/midjourney
+
           echo "Build validation successful"
 
       - name: Verify Private Repository Access

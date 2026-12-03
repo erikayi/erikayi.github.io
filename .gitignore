@@ -1,6 +1,6 @@
 # Media directories
-/images/
-/videos/
+/assets/images/kling/
+/assets/images/midjourney/
 
 # Images
 *.png
