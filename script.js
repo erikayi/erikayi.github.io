@@ -51,6 +51,20 @@ if (navigationToggle && navigationMenu) {
     }
   });
 
+  document.addEventListener("keydown", (event) => {
+    if (event.ctrlKey || event.metaKey) {
+      if (event.key === "+" || event.key === "-" || event.key === "_" || event.key === "=" || event.key === "0") {
+        event.preventDefault();
+      }
+    }
+  }, { passive: false });
+
+  document.addEventListener("wheel", (event) => {
+    if (event.ctrlKey || event.metaKey) {
+      event.preventDefault();
+    }
+  }, { passive: false });
+
   window.addEventListener("resize", () => {
     if (window.innerWidth > 680) {
       closeNavigation();
